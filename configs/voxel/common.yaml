@@ -1,0 +1,22 @@
+# Shared settings for the voxel models (surface occupancy -> aneurysm segmentation).
+data:
+  schema: surface_voxel_dataset_v1
+  policy: aneurysm_priority_v1
+  augmentation: flip_transpose   # random i/j/k flips + i<->j interchange, training only
+loss:                            # per-fragment masked CE + aneurysm soft Dice
+  ce_weight: 1.0
+  dice_weight: 1.0
+  dice_smooth: 1.0
+train:
+  seed: 42
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  scheduler: {name: cosine, t_max: 300, eta_min: 1.0e-5}
+  max_epochs: 300
+  early_stopping_patience: 50
+  batch_size: 4
+  grad_accum_steps: 1
+  eval_batch_size: 4
+  grad_clip_norm: null
+eval:
+  threshold: 0.5

@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+configs/env.local.sh
+outputs/
+data/
+*.pt
+*.pth
+*.npz
+*.nii
+*.nii.gz
+*.stl
+*.ply
+*.txt
+!requirements*.txt

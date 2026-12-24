@@ -1,0 +1,13 @@
+# Voxel models (separate environment, Python 3.11, CUDA 12.1).
+#   pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+#   pip install -r requirements-voxel.txt
+# MinkowskiEngine: build from source (NVIDIA/MinkowskiEngine commit 02fc608) after applying
+#   src/voxel/third_party/minkowski_cuda12_headers.patch
+torch==2.4.1
+numpy==1.26.4
+scipy==1.17.1
+pandas
+nibabel==5.4.2
+PyYAML
+spconv-cu121==2.3.8
+cumm-cu121==0.7.11

@@ -1,0 +1,6 @@
+base: common.yaml
+model:
+  name: minkunet18a
+  arch: minkunet18a
+  in_channels: 1
+  out_channels: 2

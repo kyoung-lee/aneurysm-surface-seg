@@ -1,0 +1,51 @@
+diff --git a/src/3rdparty/concurrent_unordered_map.cuh b/src/3rdparty/concurrent_unordered_map.cuh
+index ed8e1b2..3c5d05f 100644
+--- a/src/3rdparty/concurrent_unordered_map.cuh
++++ b/src/3rdparty/concurrent_unordered_map.cuh
+@@ -35,6 +35,7 @@
+ #include <iterator>
+ #include <limits>
+ #include <type_traits>
++#include <thrust/execution_policy.h>
+ 
+ namespace {
+ template <std::size_t N>
+diff --git a/src/convolution_kernel.cuh b/src/convolution_kernel.cuh
+index aed7227..d24c56c 100644
+--- a/src/convolution_kernel.cuh
++++ b/src/convolution_kernel.cuh
+@@ -32,6 +32,7 @@
+ #include "kernel_map.cuh"
+ #include "math_functions.cuh"
+ #include "types.hpp"
++#include <thrust/execution_policy.h>
+ 
+ namespace minkowski {
+ 
+diff --git a/src/coordinate_map_gpu.cu b/src/coordinate_map_gpu.cu
+index fb7325d..4076ddb 100644
+--- a/src/coordinate_map_gpu.cu
++++ b/src/coordinate_map_gpu.cu
+@@ -36,6 +36,8 @@
+ #include <thrust/iterator/counting_iterator.h>
+ #include <thrust/iterator/transform_iterator.h>
+ #include <thrust/sort.h>
++#include <thrust/unique.h>
++#include <thrust/remove.h>
+ 
+ namespace minkowski {
+ 
+diff --git a/src/spmm.cu b/src/spmm.cu
+index 8891a56..f839c02 100644
+--- a/src/spmm.cu
++++ b/src/spmm.cu
+@@ -35,6 +35,9 @@
+ #include <c10/cuda/CUDACachingAllocator.h>
+ #include <torch/extension.h>
+ #include <torch/script.h>
++#include <thrust/execution_policy.h>
++#include <thrust/reduce.h>
++#include <thrust/sort.h>
+ 
+ namespace minkowski {
+ 

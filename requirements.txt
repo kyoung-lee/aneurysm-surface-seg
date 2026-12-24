@@ -1,0 +1,13 @@
+# Point-based models, preprocessing and probe (Python 3.11).
+# Install PyTorch for your CUDA first, e.g.
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+numpy==1.26.4
+scikit-learn==1.5.2
+scipy==1.17.1
+pandas==2.1.1
+tqdm==4.66.1
+trimesh==4.4.4
+open3d==0.18.0
+nibabel==5.4.2
+PyYAML==6.0.1
